@@ -1,0 +1,1 @@
+export { useTranslatedError } from './useTranslatedError';
