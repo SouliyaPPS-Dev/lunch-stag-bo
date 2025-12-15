@@ -2,10 +2,9 @@ import { z } from 'zod';
 import type { TFunction } from 'i18next';
 
 export const getLoginSchema = (t: TFunction) => z.object({
-  email: z
+  identified: z
     .string()
-    .min(1, t('auth.emailRequired'))
-    .email(t('auth.emailInvalid')),
+    .min(1, t('auth.identifierRequired')),
   password: z
     .string()
     .min(1, t('auth.passwordRequired'))

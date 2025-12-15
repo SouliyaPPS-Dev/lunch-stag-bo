@@ -1,16 +1,16 @@
 export const API_ENDPOINTS = {
   AUTH: {
-    LOGIN: '/auth/login',
-    LOGOUT: '/auth/logout',
-    ME: '/auth/me',
-    REFRESH: '/auth/refresh',
+    LOGIN: '/v1/auth/login',
+    LOGOUT: '/v1/auth/logout',
+    ME: '/v1/auth/me',
+    REFRESH: '/v1/auth/refresh',
   },
   USERS: {
-    LIST: '/users',
-    DETAIL: (id: string) => `/users/${id}`,
-    CREATE: '/users',
-    UPDATE: (id: string) => `/users/${id}`,
-    DELETE: (id: string) => `/users/${id}`,
+    LIST: '/v1/users',
+    DETAIL: (id: string) => `/v1/users/${id}`,
+    CREATE: '/v1/users',
+    UPDATE: (id: string) => `/v1/users/${id}`,
+    DELETE: (id: string) => `/v1/users/${id}`,
   },
 } as const;
 

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Box,
   TextField,
@@ -6,7 +5,6 @@ import {
   FormControlLabel,
   Checkbox,
   Typography,
-  Alert,
   CircularProgress,
   Paper,
   Container,
@@ -16,28 +14,33 @@ import { useTranslation } from "react-i18next";
 import { useLogin } from "../hooks";
 import { getLoginSchema } from "../schemas/auth.schema";
 import type { LoginFormData } from "../schemas/auth.schema";
-import { handleApiError } from "../../../shared/utils";
-import { LanguageSwitcher } from "../../../shared/components/layout";
+import { useTranslatedError } from "../../../shared/hooks";
+import { useSnackbar } from "../../../shared/contexts";
+import { LanguageSwitcher, ThemeToggle } from "../../../shared/components/layout";
 
 export function LoginForm() {
   const { t } = useTranslation();
   const loginMutation = useLogin();
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const { translateError } = useTranslatedError();
+  const { showSuccess, showError } = useSnackbar();
   const loginSchema = getLoginSchema(t);
 
   const form = useForm({
     defaultValues: {
-      email: "",
+      identified: "",
       password: "",
       rememberMe: false,
     } as LoginFormData,
     onSubmit: async ({ value }) => {
-      try {
-        setErrorMessage("");
-        await loginMutation.mutateAsync(value);
-      } catch (error) {
-        setErrorMessage(handleApiError(error));
-      }
+      loginMutation.mutate(value, {
+        onSuccess: (data) => {
+          const userName = data.user.firstName || data.user.email;
+          showSuccess(t("auth.welcomeBack", { name: userName }));
+        },
+        onError: (error) => {
+          showError(translateError(error));
+        },
+      });
     },
   });
 
@@ -61,7 +64,8 @@ export function LoginForm() {
             position: "relative",
           }}
         >
-          <Box sx={{ position: "absolute", top: 16, right: 16 }}>
+          <Box sx={{ position: "absolute", top: 16, right: 16, display: "flex", gap: 1 }}>
+            <ThemeToggle />
             <LanguageSwitcher />
           </Box>
           <Typography variant="h4" component="h1" gutterBottom align="center">
@@ -76,12 +80,6 @@ export function LoginForm() {
             {t("app.title")}
           </Typography>
 
-          {errorMessage && (
-            <Alert severity="error" sx={{ mb: 2 }}>
-              {errorMessage}
-            </Alert>
-          )}
-
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -91,22 +89,23 @@ export function LoginForm() {
           >
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <form.Field
-                name="email"
+                name="identified"
                 validators={{
-                  onChange: loginSchema.shape.email,
+                  onChange: loginSchema.shape.identified,
                 }}
               >
                 {(field) => (
                   <TextField
                     fullWidth
-                    label={t("auth.email")}
-                    type="email"
+                    label={t("auth.identifier")}
+                    type="text"
                     value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
                     onBlur={field.handleBlur}
                     error={field.state.meta.errors.length > 0}
                     helperText={field.state.meta.errors[0]?.message?.toString()}
                     disabled={loginMutation.isPending}
+                    autoComplete="username"
                   />
                 )}
               </form.Field>
@@ -156,9 +155,11 @@ export function LoginForm() {
                 startIcon={
                   loginMutation.isPending && <CircularProgress size={20} />
                 }
+                loading={loginMutation.isPending}
+                loadingPosition="start"
               >
                 {loginMutation.isPending
-                  ? t("common.loading")
+                  ? t("auth.loggingIn")
                   : t("auth.login")}
               </Button>
             </Box>

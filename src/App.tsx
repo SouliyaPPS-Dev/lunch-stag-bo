@@ -1,14 +1,11 @@
-import {  RouterProvider } from "@tanstack/react-router";
+import { RouterProvider } from "@tanstack/react-router";
 import { router } from "./core/router";
 import './App.css';
 
 function App() {
-
   return (
-    <>
-      <RouterProvider router={router} />
-    </>
-  )
+    <RouterProvider router={router} />
+  );
 }
 
 export default App

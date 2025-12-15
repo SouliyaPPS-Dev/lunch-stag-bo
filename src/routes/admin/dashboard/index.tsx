@@ -36,13 +36,13 @@ function DashboardPage() {
           {user && (
             <Box sx={{ mt: 2 }}>
               <Typography variant="body2" color="text.secondary">
-                {t('users.name')}: {user.name}
+                {t('users.name')}: {user.firstName} {user.lastName}
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 {t('users.email')}: {user.email}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                {t('users.role')}: {user.role}
+                {t('users.status')}: {user.isActive ? 'Active' : 'Inactive'}
               </Typography>
             </Box>
           )}

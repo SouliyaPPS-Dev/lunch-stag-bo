@@ -1,28 +1,30 @@
 import { axiosInstance } from '../../../core/api';
 import { API_ENDPOINTS, STORAGE_KEYS } from '../../../shared/constants';
 import type { LoginCredentials, LoginResponse, User } from '../types';
-import type { ApiResponse } from '../../../shared/types';
 
 export const authService = {
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
-    const { data } = await axiosInstance.post<ApiResponse<LoginResponse>>(
+    const { data } = await axiosInstance.post<LoginResponse>(
       API_ENDPOINTS.AUTH.LOGIN,
-      credentials
+      {
+        identified: credentials.identified,
+        password: credentials.password,
+      }
     );
     
-    if (data.data.accessToken) {
-      localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, data.data.accessToken);
+    if (data.accessToken) {
+      localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, data.accessToken);
     }
     
-    if (data.data.refreshToken) {
-      localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, data.data.refreshToken);
+    if (data.refreshToken) {
+      localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, data.refreshToken);
     }
     
-    if (data.data.user) {
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.data.user));
+    if (data.user) {
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.user));
     }
     
-    return data.data;
+    return data;
   },
 
   async logout(): Promise<void> {
@@ -36,15 +38,15 @@ export const authService = {
   },
 
   async getMe(): Promise<User> {
-    const { data } = await axiosInstance.get<ApiResponse<User>>(
+    const { data } = await axiosInstance.get<User>(
       API_ENDPOINTS.AUTH.ME
     );
     
-    if (data.data) {
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.data));
+    if (data) {
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data));
     }
     
-    return data.data;
+    return data;
   },
 
   getStoredUser(): User | null {

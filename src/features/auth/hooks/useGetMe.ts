@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
-import { authService } from '../services/auth.service';
-import { authKeys } from './query-keys';
+import { authQueries } from '../queries';
 
+/**
+ * Hook to get current user profile
+ * Uses the same query options as router context
+ * 
+ * @example
+ * const { data: user, isLoading } = useGetMe();
+ */
 export function useGetMe() {
-  return useQuery({
-    queryKey: authKeys.me(),
-    queryFn: () => authService.getMe(),
-    enabled: authService.isAuthenticated(),
-    staleTime: 1000 * 60 * 5,
-    retry: 1,
-  });
+  return useQuery(authQueries.profile());
 }

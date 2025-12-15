@@ -1,15 +1,14 @@
 export interface User {
   id: string;
   email: string;
-  name: string;
-  role: string;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
+  phone: string;
+  firstName: string;
+  lastName: string;
+  isActive: boolean;
 }
 
 export interface LoginCredentials {
-  email: string;
+  identified: string;  // Can be email or phone
   password: string;
   rememberMe?: boolean;
 }
