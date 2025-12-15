@@ -26,5 +26,3 @@ dist-ssr
 .env.local
 .env.development
 .env.production
-# files in ewent folder
-/ewent
