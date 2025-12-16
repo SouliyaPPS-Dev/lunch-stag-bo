@@ -8,7 +8,7 @@ interface SidebarProps {
   children: ReactNode;
 }
 
-const drawerWidth = 240;
+export const drawerWidth = 240;
 
 export function Sidebar({ open, onClose, children }: SidebarProps) {
   const theme = useTheme();

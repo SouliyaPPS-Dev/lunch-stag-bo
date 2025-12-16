@@ -22,7 +22,7 @@ export function useGetUser(userId: number | undefined): QuerySingleReturn<User, 
   return {
     user: data || null,
     isLoading,
-    error: error as any,
+    error: (error as unknown) as import('../../../shared/types/api.types').ApiError | null,
     isError,
   };
 }

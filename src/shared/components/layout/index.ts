@@ -1,5 +1,5 @@
 export { Navbar } from './Navbar';
-export { Sidebar } from './Sidebar';
+export { Sidebar, drawerWidth } from './Sidebar';
 export { SidebarMenu } from './SidebarMenu';
 export type { MenuItem } from './SidebarMenu';
 export { getNavigationItems } from './navigatorConfig';

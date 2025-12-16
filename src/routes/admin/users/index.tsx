@@ -112,18 +112,18 @@ function UsersPage() {
 
   return (
     <Box>
-      <Typography variant='h4' gutterBottom sx={{ mb: 3 }}>
+      <Typography variant='h4' gutterBottom sx={{ mb: 1.5 }}>
         {t('users.title')}
       </Typography>
 
       {/* Filters Section */}
-      <Paper sx={{ p: 3, mb: 3 }}>
+      <Paper sx={{ p: 2, mb: 2 }}>
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            mb: 2,
+            mb: 1.5,
           }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>

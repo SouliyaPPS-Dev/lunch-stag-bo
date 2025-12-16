@@ -68,19 +68,26 @@ function AdminLayout() {
           flexGrow: 1,
           p: 0,
           mt: 2,
-          width: '100%',
+          width: {
+            xs: '100%',
+            md: `calc(100% - ${sidebarOpen ? '240px' : '0px'})`,
+          },
+          maxWidth: '100%',
           marginLeft: {
             md: sidebarOpen ? '-40px' : '-250px',
           },
           bgcolor: 'background.default',
-          transition: theme.transitions.create(['margin'], {
+          transition: theme.transitions.create(['margin', 'width'], {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.enteringScreen,
           }),
+          overflow: 'hidden',
         }}
       >
         <Toolbar />
-        <Outlet />
+        <Box sx={{ p: 3, overflow: 'auto', height: 'calc(100vh - 64px)' }}>
+          <Outlet />
+        </Box>
       </Box>
     </Box>
   );
