@@ -1,22 +1,27 @@
-import { useState } from 'react';
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { Box, Toolbar } from '@mui/material';
-import { Navbar, Sidebar, SidebarMenu, navigationItems } from '../shared/components';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { useState } from 'react';
 import { useLogout } from '../features/auth';
+import {
+  Navbar,
+  navigationItems,
+  Sidebar,
+  SidebarMenu,
+} from '../shared/components';
 
 export const Route = createFileRoute('/admin')({
-  beforeLoad: ({ context, location }) => {
-    // Check if user is authenticated using router context
-    if (!context.auth.isAuthenticated) {
-      // Redirect to login with return URL
-      throw redirect({
-        to: '/login',
-        search: {
-          redirect: location.href,
-        },
-      });
-    }
-  },
+  // beforeLoad: ({ context, location }) => {
+  //   // Check if user is authenticated using router context
+  //   if (!context.auth.isAuthenticated) {
+  //     // Redirect to login with return URL
+  //     throw redirect({
+  //       to: '/login',
+  //       search: {
+  //         redirect: location.href,
+  //       },
+  //     });
+  //   }
+  // },
   component: AdminLayout,
 });
 
@@ -43,7 +48,7 @@ function AdminLayout() {
         <SidebarMenu items={navigationItems} onItemClick={handleSidebarClose} />
       </Sidebar>
       <Box
-        component="main"
+        component='main'
         sx={{
           flexGrow: 1,
           p: 3,
