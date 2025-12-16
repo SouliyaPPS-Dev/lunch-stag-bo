@@ -22,6 +22,14 @@ import {
 } from '../../../shared/components/layout';
 import logo from '../../../assets/logo.png';
 
+const REMEMBER_ME_KEY = 'rememberMe';
+const SAVED_CREDENTIALS_KEY = 'savedCredentials';
+
+interface SavedCredentials {
+  identified: string;
+  password: string;
+}
+
 export function LoginForm() {
   const { t } = useTranslation();
   const loginMutation = useLogin();
@@ -29,13 +37,43 @@ export function LoginForm() {
   const { showSuccess, showError } = useSnackbar();
   const loginSchema = getLoginSchema(t);
 
+  // Load saved credentials from localStorage
+  const getSavedCredentials = (): SavedCredentials | null => {
+    try {
+      const saved = localStorage.getItem(SAVED_CREDENTIALS_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const savedCredentials = getSavedCredentials();
+  const rememberMeChecked = localStorage.getItem(REMEMBER_ME_KEY) === 'true';
+
   const form = useForm({
     defaultValues: {
-      identified: '',
-      password: '',
-      rememberMe: false,
+      identified: savedCredentials?.identified || '',
+      password: savedCredentials?.password || '',
+      rememberMe: rememberMeChecked,
     } as LoginFormData,
     onSubmit: async ({ value }) => {
+      // Handle rememberMe logic
+      if (value.rememberMe) {
+        // Save credentials to localStorage
+        localStorage.setItem(REMEMBER_ME_KEY, 'true');
+        localStorage.setItem(
+          SAVED_CREDENTIALS_KEY,
+          JSON.stringify({
+            identified: value.identified,
+            password: value.password,
+          })
+        );
+      } else {
+        // Remove credentials from localStorage
+        localStorage.removeItem(REMEMBER_ME_KEY);
+        localStorage.removeItem(SAVED_CREDENTIALS_KEY);
+      }
+
       loginMutation.mutate(value, {
         onSuccess: (data) => {
           const userName = data.user.firstName || data.user.email;
@@ -168,7 +206,18 @@ export function LoginForm() {
                     control={
                       <Checkbox
                         checked={field.state.value}
-                        onChange={(e) => field.handleChange(e.target.checked)}
+                        onChange={(e) => {
+                          const isChecked = e.target.checked;
+                          field.handleChange(isChecked);
+
+                          // Immediately update localStorage when checkbox changes
+                          if (!isChecked) {
+                            localStorage.removeItem(REMEMBER_ME_KEY);
+                            localStorage.removeItem(SAVED_CREDENTIALS_KEY);
+                          } else {
+                            localStorage.setItem(REMEMBER_ME_KEY, 'true');
+                          }
+                        }}
                         disabled={loginMutation.isPending}
                       />
                     }
