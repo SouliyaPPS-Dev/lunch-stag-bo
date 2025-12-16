@@ -100,22 +100,6 @@ export function UserFormDialog({
               )}
             </form.Field>
 
-            <form.Field name='email'>
-              {(field) => (
-                <TextField
-                  label={t('users.email')}
-                  type='email'
-                  value={field.state.value}
-                  onChange={(e) => field.handleChange(e.target.value)}
-                  onBlur={field.handleBlur}
-                  error={field.state.meta.errors.length > 0}
-                  helperText={field.state.meta.errors[0]}
-                  fullWidth
-                  required
-                />
-              )}
-            </form.Field>
-
             {!isEditMode && (
               <form.Field name='password'>
                 {(field) => (

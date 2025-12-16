@@ -26,13 +26,29 @@ import {
   FilterList as FilterIcon,
   Clear as ClearIcon,
   Refresh as RefreshIcon,
+  Add as AddIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
+import { useGetUsers } from '../../../features/users/hooks/useGetUsers';
+import { useCreateUser } from '../../../features/users/hooks/useCreateUser';
+import { useUpdateUser } from '../../../features/users/hooks/useUpdateUser';
+import { useDeleteUser } from '../../../features/users/hooks/useDeleteUser';
+import { useDialog } from '../../../shared/components/dialog/useDialog';
+import { UserFormDialog } from '../../../features/users/components/UserFormDialog';
+import type { User } from '../../../features/users/types/user.types';
 
 export const Route = createFileRoute('/admin/users/')({
   component: UsersPage,
 });
+
+interface ExtendedUser extends User {
+  phone?: string;
+  dob?: string;
+  gender?: string;
+  status?: string;
+  joinDate?: string;
+}
 
 function UsersPage() {
   const { t } = useTranslation();
@@ -41,6 +57,14 @@ function UsersPage() {
   const [genderFilter, setGenderFilter] = useState('all');
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<ExtendedUser | null>(null);
+
+  const { showDialog } = useDialog();
+  const { users: apiUsers, isLoading } = useGetUsers();
+  const createUserMutation = useCreateUser();
+  const updateUserMutation = useUpdateUser();
+  const deleteUserMutation = useDeleteUser();
 
   const handleResetFilters = () => {
     setPhoneFilter('');
@@ -48,8 +72,69 @@ function UsersPage() {
     setGenderFilter('all');
   };
 
-  // Mock users data
-  const users = [
+  const handleCreateClick = () => {
+    setSelectedUser(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEditClick = (user: ExtendedUser) => {
+    setSelectedUser(user);
+    setIsFormOpen(true);
+  };
+
+  const handleDeleteClick = (user: ExtendedUser) => {
+    showDialog({
+      title: t('users.deleteConfirmTitle'),
+      message: t('users.deleteConfirmMessage', { name: user.name }),
+      confirmText: t('common.delete'),
+      cancelText: t('common.cancel'),
+      onConfirm: async () => {
+        deleteUserMutation.mutate(user.id);
+      },
+    });
+  };
+
+  const handleFormSubmit = async (data: {
+    name: string;
+    email: string;
+    password?: string;
+    phone?: string;
+    dob?: string;
+    gender?: string;
+  }) => {
+    if (selectedUser) {
+      updateUserMutation.mutate(
+        { id: selectedUser.id, data },
+        {
+          onSuccess: () => {
+            setIsFormOpen(false);
+            setSelectedUser(null);
+          },
+        }
+      );
+    } else {
+      if (!data.password) {
+        console.error('Password is required for creating a user');
+        return;
+      }
+      createUserMutation.mutate(
+        { ...data, password: data.password },
+        {
+          onSuccess: () => {
+            setIsFormOpen(false);
+          },
+        }
+      );
+    }
+  };
+
+  const handleFormClose = () => {
+    setIsFormOpen(false);
+    setSelectedUser(null);
+  };
+
+  // Mock users data - used as fallback when API returns empty
+  const mockUsers: ExtendedUser[] = [
     {
       id: 1,
       name: 'John Doe',
@@ -152,6 +237,22 @@ function UsersPage() {
     },
   ];
 
+  // Use API data if available, otherwise use mock data
+  const users =
+    apiUsers.length > 0
+      ? apiUsers.map((user): ExtendedUser => {
+          const extUser = user as ExtendedUser;
+          return {
+            ...user,
+            phone: extUser.phone || '',
+            dob: extUser.dob || '',
+            gender: extUser.gender || '',
+            status: extUser.status || 'Active',
+            joinDate: extUser.joinDate || user.createdAt || '',
+          };
+        })
+      : mockUsers;
+
   const handleChangePage = (_event: unknown, newPage: number) => {
     setPage(newPage);
   };
@@ -166,9 +267,9 @@ function UsersPage() {
   // Filter users based on filters
   const filteredUsers = users.filter((user) => {
     const matchesPhone = phoneFilter
-      ? user.phone.toLowerCase().includes(phoneFilter.toLowerCase())
+      ? user.phone?.toLowerCase().includes(phoneFilter.toLowerCase())
       : true;
-    const matchesDob = dobFilter ? user.dob.includes(dobFilter) : true;
+    const matchesDob = dobFilter ? user.dob?.includes(dobFilter) : true;
     const matchesGender =
       genderFilter === 'all' ? true : user.gender === genderFilter;
     return matchesPhone && matchesDob && matchesGender;
@@ -181,9 +282,27 @@ function UsersPage() {
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Typography variant='h4' gutterBottom sx={{ mb: 1.5 }}>
-        {t('users.title')}
-      </Typography>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', sm: 'center' },
+          gap: 1.5,
+          mb: 2,
+        }}
+      >
+        <Typography variant='h4' gutterBottom>
+          {t('users.title')}
+        </Typography>
+        <Button
+          variant='contained'
+          startIcon={<AddIcon />}
+          onClick={handleCreateClick}
+        >
+          {t('users.createUser')}
+        </Button>
+      </Box>
 
       {/* Filters Section */}
       <Paper sx={{ p: 2, mb: 2 }}>
@@ -288,114 +407,139 @@ function UsersPage() {
           flexDirection: 'column',
         }}
       >
-        <TableContainer sx={{ flex: 1, overflow: 'auto' }}>
-          <Table stickyHeader sx={{ minWidth: 650 }}>
-            <TableHead>
-              <TableRow>
-                <TableCell>{t('dashboard.user')}</TableCell>
-                <TableCell>{t('users.phone')}</TableCell>
-                <TableCell>{t('users.dob')}</TableCell>
-                <TableCell>{t('users.gender')}</TableCell>
-                <TableCell>{t('users.status')}</TableCell>
-                <TableCell>{t('dashboard.joinDate')}</TableCell>
-                <TableCell align='center'>{t('users.actions')}</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {paginatedUsers.length > 0 ? (
-                paginatedUsers.map((user) => (
-                  <TableRow key={user.id} hover>
-                    <TableCell>
-                      <Box
-                        sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                      >
-                        <Avatar
-                          sx={{ width: 36, height: 36, bgcolor: '#7CB342' }}
+        {isLoading ? (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flex: 1,
+              p: 4,
+            }}
+          >
+            <Typography variant='body1' color='text.secondary'>
+              {t('common.loading')}
+            </Typography>
+          </Box>
+        ) : (
+          <TableContainer sx={{ flex: 1, overflow: 'auto' }}>
+            <Table stickyHeader sx={{ minWidth: 650 }}>
+              <TableHead>
+                <TableRow>
+                  <TableCell>{t('dashboard.user')}</TableCell>
+                  <TableCell>{t('users.phone')}</TableCell>
+                  <TableCell>{t('users.dob')}</TableCell>
+                  <TableCell>{t('users.gender')}</TableCell>
+                  <TableCell>{t('users.status')}</TableCell>
+                  <TableCell>{t('dashboard.joinDate')}</TableCell>
+                  <TableCell align='center'>{t('users.actions')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {paginatedUsers.length > 0 ? (
+                  paginatedUsers.map((user) => (
+                    <TableRow key={user.id} hover>
+                      <TableCell>
+                        <Box
+                          sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
                         >
-                          {user.name.charAt(0)}
-                        </Avatar>
-                        <Typography variant='body2' fontWeight='medium'>
-                          {user.name}
+                          <Avatar
+                            sx={{ width: 36, height: 36, bgcolor: '#7CB342' }}
+                          >
+                            {user.name.charAt(0)}
+                          </Avatar>
+                          <Typography variant='body2' fontWeight='medium'>
+                            {user.name}
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant='body2'>{user.phone}</Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant='body2'>{user.dob}</Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={t(
+                            user.gender === 'Male'
+                              ? 'users.male'
+                              : 'users.female'
+                          )}
+                          size='small'
+                          sx={{
+                            bgcolor:
+                              user.gender === 'Male'
+                                ? '#1976D220'
+                                : '#7CB34220',
+                            color:
+                              user.gender === 'Male' ? '#1976D2' : '#7CB342',
+                            fontWeight: 500,
+                          }}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Chip
+                          label={t(
+                            user.status === 'Active'
+                              ? 'users.active'
+                              : 'users.inactive'
+                          )}
+                          size='small'
+                          color={
+                            user.status === 'Active' ? 'success' : 'default'
+                          }
+                          sx={{ fontWeight: 500 }}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Typography variant='body2' color='text.secondary'>
+                          {user.joinDate}
                         </Typography>
-                      </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant='body2'>{user.phone}</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant='body2'>{user.dob}</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        label={t(
-                          user.gender === 'Male' ? 'users.male' : 'users.female'
-                        )}
-                        size='small'
-                        sx={{
-                          bgcolor:
-                            user.gender === 'Male' ? '#1976D220' : '#7CB34220',
-                          color: user.gender === 'Male' ? '#1976D2' : '#7CB342',
-                          fontWeight: 500,
-                        }}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        label={t(
-                          user.status === 'Active'
-                            ? 'users.active'
-                            : 'users.inactive'
-                        )}
-                        size='small'
-                        color={user.status === 'Active' ? 'success' : 'default'}
-                        sx={{ fontWeight: 500 }}
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant='body2' color='text.secondary'>
-                        {user.joinDate}
+                      </TableCell>
+                      <TableCell align='center'>
+                        <Stack
+                          direction='row'
+                          spacing={1}
+                          justifyContent='center'
+                        >
+                          <IconButton
+                            size='small'
+                            sx={{ color: '#7CB342' }}
+                            title={t('users.edit')}
+                            onClick={() => handleEditClick(user)}
+                          >
+                            <EditIcon fontSize='small' />
+                          </IconButton>
+                          <IconButton
+                            size='small'
+                            sx={{ color: 'error.main' }}
+                            title={t('users.delete')}
+                            onClick={() => handleDeleteClick(user)}
+                          >
+                            <DeleteIcon fontSize='small' />
+                          </IconButton>
+                        </Stack>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={7} align='center'>
+                      <Typography
+                        variant='body2'
+                        color='text.secondary'
+                        sx={{ py: 3 }}
+                      >
+                        {t('users.noUsersFound')}
                       </Typography>
                     </TableCell>
-                    <TableCell align='center'>
-                      <Stack
-                        direction='row'
-                        spacing={1}
-                        justifyContent='center'
-                      >
-                        <IconButton
-                          size='small'
-                          sx={{ color: '#7CB342' }}
-                          title={t('users.edit')}
-                        >
-                          <EditIcon fontSize='small' />
-                        </IconButton>
-                        <IconButton
-                          size='small'
-                          sx={{ color: 'error.main' }}
-                          title={t('users.delete')}
-                        >
-                          <DeleteIcon fontSize='small' />
-                        </IconButton>
-                      </Stack>
-                    </TableCell>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={7} align='center'>
-                    <Typography
-                      variant='body2'
-                      color='text.secondary'
-                      sx={{ py: 3 }}
-                    >
-                      {t('users.noUsersFound')}
-                    </Typography>
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
         <TablePagination
           rowsPerPageOptions={[5, 10, 25, 50]}
           component='div'
@@ -407,6 +551,14 @@ function UsersPage() {
           sx={{ flexShrink: 0, borderTop: 1, borderColor: 'divider' }}
         />
       </Paper>
+
+      <UserFormDialog
+        open={isFormOpen}
+        onClose={handleFormClose}
+        onSubmit={handleFormSubmit}
+        user={selectedUser}
+        isLoading={createUserMutation.isPending || updateUserMutation.isPending}
+      />
     </Box>
   );
 }
