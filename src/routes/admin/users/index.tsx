@@ -17,6 +17,7 @@ import {
   IconButton,
   InputAdornment,
   Button,
+  TablePagination,
 } from '@mui/material';
 import {
   Search as SearchIcon,
@@ -38,6 +39,8 @@ function UsersPage() {
   const [phoneFilter, setPhoneFilter] = useState('');
   const [dobFilter, setDobFilter] = useState('');
   const [genderFilter, setGenderFilter] = useState('all');
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const handleResetFilters = () => {
     setPhoneFilter('');
@@ -97,7 +100,68 @@ function UsersPage() {
       status: 'Active',
       joinDate: '2024-05-12',
     },
+    {
+      id: 1,
+      name: 'John Doe',
+      email: 'john@example.com',
+      phone: '+856 20 5555 1234',
+      dob: '1995-03-15',
+      gender: 'Male',
+      status: 'Active',
+      joinDate: '2024-01-15',
+    },
+    {
+      id: 2,
+      name: 'Jane Smith',
+      email: 'jane@example.com',
+      phone: '+856 20 5555 5678',
+      dob: '1992-07-22',
+      gender: 'Female',
+      status: 'Active',
+      joinDate: '2024-02-20',
+    },
+    {
+      id: 3,
+      name: 'Bob Johnson',
+      email: 'bob@example.com',
+      phone: '+856 20 5555 9012',
+      dob: '1988-11-30',
+      gender: 'Male',
+      status: 'Inactive',
+      joinDate: '2024-03-10',
+    },
+    {
+      id: 4,
+      name: 'Alice Brown',
+      email: 'alice@example.com',
+      phone: '+856 20 5555 3456',
+      dob: '1998-05-18',
+      gender: 'Female',
+      status: 'Active',
+      joinDate: '2024-04-05',
+    },
+    {
+      id: 5,
+      name: 'Charlie Wilson',
+      email: 'charlie@example.com',
+      phone: '+856 20 5555 7890',
+      dob: '1990-09-25',
+      gender: 'Male',
+      status: 'Active',
+      joinDate: '2024-05-12',
+    },
   ];
+
+  const handleChangePage = (_event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setRowsPerPage(parseInt(event.target.value, 10));
+    setPage(0);
+  };
 
   // Filter users based on filters
   const filteredUsers = users.filter((user) => {
@@ -110,8 +174,13 @@ function UsersPage() {
     return matchesPhone && matchesDob && matchesGender;
   });
 
+  const paginatedUsers = filteredUsers.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage
+  );
+
   return (
-    <Box>
+    <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <Typography variant='h4' gutterBottom sx={{ mb: 1.5 }}>
         {t('users.title')}
       </Typography>
@@ -210,9 +279,17 @@ function UsersPage() {
       </Paper>
 
       {/* Users Table */}
-      <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-        <TableContainer sx={{ maxHeight: 600 }}>
-          <Table stickyHeader>
+      <Paper
+        sx={{
+          width: '100%',
+          overflow: 'hidden',
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <TableContainer sx={{ flex: 1, overflow: 'auto' }}>
+          <Table stickyHeader sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>
                 <TableCell>{t('dashboard.user')}</TableCell>
@@ -225,8 +302,8 @@ function UsersPage() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {filteredUsers.length > 0 ? (
-                filteredUsers.map((user) => (
+              {paginatedUsers.length > 0 ? (
+                paginatedUsers.map((user) => (
                   <TableRow key={user.id} hover>
                     <TableCell>
                       <Box
@@ -319,6 +396,16 @@ function UsersPage() {
             </TableBody>
           </Table>
         </TableContainer>
+        <TablePagination
+          rowsPerPageOptions={[5, 10, 25, 50]}
+          component='div'
+          count={filteredUsers.length}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          sx={{ flexShrink: 0, borderTop: 1, borderColor: 'divider' }}
+        />
       </Paper>
     </Box>
   );
