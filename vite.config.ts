@@ -8,8 +8,8 @@ export default defineConfig({
     TanStackRouterVite(),
     react(),
   ],
-  server: {
-    port: 5173,
-    host: '127.0.0.1',
-  },
+  // server: {
+  //   port: 5173,
+  //   host: '127.0.0.1',
+  // },
 })

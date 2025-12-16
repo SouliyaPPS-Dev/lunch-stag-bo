@@ -1,29 +1,28 @@
-import { useState } from 'react';
+import { Delete as DeleteIcon, Edit as EditIcon } from '@mui/icons-material';
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
-  Alert,
-  Typography,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
   List,
   ListItem,
   ListItemText,
-  IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
+  Typography
 } from '@mui/material';
-import { Delete as DeleteIcon, Edit as EditIcon } from '@mui/icons-material';
-import {
-  useGetUsers,
-  useGetUser,
-  useCreateUser,
-  useUpdateUser,
-  useDeleteUser,
-} from '../hooks';
+import { useState } from 'react';
 import { getErrorMessage } from '../../../shared/utils';
+import {
+  useCreateUser,
+  useDeleteUser,
+  useGetUser,
+  useGetUsers,
+  useUpdateUser,
+} from '../hooks';
 import type { CreateUserInput, UpdateUserInput } from '../types/user.types';
 
 /**

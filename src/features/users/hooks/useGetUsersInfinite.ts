@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { usersService } from '../services/users.service';
 import { USERS_QUERY_KEYS } from './query-keys';
-import type { InfiniteQueryReturn } from '../../../shared/types/api.types';
+import type { ApiError, InfiniteQueryReturn, PaginatedResponse } from '../../../shared/types/api.types';
 import type { User } from '../types/user.types';
 
 /**
@@ -12,6 +12,8 @@ import type { User } from '../types/user.types';
  * @example
  * const { users, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetUsersInfinite(20);
  */
+type UsersPage = PaginatedResponse<User, 'users'>;
+
 export function useGetUsersInfinite(limit: number = 20): InfiniteQueryReturn<User, 'users'> {
   const {
     data,
@@ -22,11 +24,11 @@ export function useGetUsersInfinite(limit: number = 20): InfiniteQueryReturn<Use
     hasNextPage,
     isFetchingNextPage,
     isFetching,
-  } = useInfiniteQuery({
+  } = useInfiniteQuery<UsersPage, ApiError>({
     queryKey: [...USERS_QUERY_KEYS.INFINITE, limit],
-    queryFn: ({ pageParam }: { pageParam: string | number | undefined }) => 
-      usersService.getUsersPaginated({ 
-        limit, 
+    queryFn: ({ pageParam }) =>
+      usersService.getUsersPaginated({
+        limit,
         pageToken: typeof pageParam === 'string' ? pageParam : undefined
       }),
     initialPageParam: undefined as string | number | undefined,
@@ -34,12 +36,12 @@ export function useGetUsersInfinite(limit: number = 20): InfiniteQueryReturn<Use
   });
 
   // Flatten all pages into single array
-  const users = data?.pages.flatMap((page) => (page as any).users) || [];
+  const users = data?.pages.flatMap((page) => page.users) ?? [];
 
   return {
     users,
     isLoading,
-    error: error as any,
+    error: error ?? null,
     isError,
     fetchNextPage,
     hasNextPage: hasNextPage ?? false,
