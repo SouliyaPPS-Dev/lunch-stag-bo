@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "lunch-stag-bo",
-    "title": "ລະບົບຄຸ້ມຄອງຄວາມສັດຊື່"
+    "title": "Lunch Stag BO"
   },
   "common": {
     "save": "ບັນທຶກ",
@@ -32,6 +32,7 @@
     "identifier": "ອີເມວ ຫຼື ເບີໂທ",
     "rememberMe": "ຈື່ຂ້ອຍໄວ້",
     "forgotPassword": "ລືມລະຫັດຜ່ານ?",
+    "loginInstruction": "ປ້ອນ User ແລະ Pass ເພື່ອເຂົ້າສູ່ລະບົບ",
     "loginSuccess": "ເຂົ້າສູ່ລະບົບສຳເລັດ! ຍິນດີຕ້ອນຮັບກັບຄືນ.",
     "loginError": "ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ",
     "logoutSuccess": "ອອກຈາກລະບົບສຳເລັດ",

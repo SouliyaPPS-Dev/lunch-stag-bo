@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "lunch-stag-bo",
-    "title": "Loyalty Management System"
+    "title": "Lunch Stag BO"
   },
   "common": {
     "save": "Save",
@@ -32,6 +32,7 @@
     "identifier": "Email or Phone",
     "rememberMe": "Remember me",
     "forgotPassword": "Forgot password?",
+    "loginInstruction": "Enter User and Pass to login",
     "loginSuccess": "Login successful! Welcome back.",
     "loginError": "Login failed",
     "logoutSuccess": "Logout successful",

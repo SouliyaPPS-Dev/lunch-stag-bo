@@ -8,15 +8,19 @@ import {
   CircularProgress,
   Paper,
   Container,
-} from "@mui/material";
-import { useForm } from "@tanstack/react-form";
-import { useTranslation } from "react-i18next";
-import { useLogin } from "../hooks";
-import { getLoginSchema } from "../schemas/auth.schema";
-import type { LoginFormData } from "../schemas/auth.schema";
-import { useTranslatedError } from "../../../shared/hooks";
-import { useSnackbar } from "../../../shared/contexts";
-import { LanguageSwitcher, ThemeToggle } from "../../../shared/components/layout";
+} from '@mui/material';
+import { useForm } from '@tanstack/react-form';
+import { useTranslation } from 'react-i18next';
+import { useLogin } from '../hooks';
+import { getLoginSchema } from '../schemas/auth.schema';
+import type { LoginFormData } from '../schemas/auth.schema';
+import { useTranslatedError } from '../../../shared/hooks';
+import { useSnackbar } from '../../../shared/contexts';
+import {
+  LanguageSwitcher,
+  ThemeToggle,
+} from '../../../shared/components/layout';
+import logo from '../../../assets/logo.png';
 
 export function LoginForm() {
   const { t } = useTranslation();
@@ -27,15 +31,15 @@ export function LoginForm() {
 
   const form = useForm({
     defaultValues: {
-      identified: "",
-      password: "",
+      identified: '',
+      password: '',
       rememberMe: false,
     } as LoginFormData,
     onSubmit: async ({ value }) => {
       loginMutation.mutate(value, {
         onSuccess: (data) => {
           const userName = data.user.firstName || data.user.email;
-          showSuccess(t("auth.welcomeBack", { name: userName }));
+          showSuccess(t('auth.welcomeBack', { name: userName }));
         },
         onError: (error) => {
           showError(translateError(error));
@@ -45,14 +49,14 @@ export function LoginForm() {
   });
 
   return (
-    <Container maxWidth="sm">
+    <Container maxWidth='sm'>
       <Box
         sx={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          bgcolor: "background.default",
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          bgcolor: 'background.default',
           p: 2,
         }}
       >
@@ -60,24 +64,51 @@ export function LoginForm() {
           elevation={3}
           sx={{
             p: 4,
-            width: "100%",
-            position: "relative",
+            width: '100%',
+            position: 'relative',
           }}
         >
-          <Box sx={{ position: "absolute", top: 16, right: 16, display: "flex", gap: 1 }}>
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 16,
+              right: 16,
+              display: 'flex',
+              gap: 1,
+            }}
+          >
             <ThemeToggle />
             <LanguageSwitcher />
           </Box>
-          <Typography variant="h4" component="h1" gutterBottom align="center">
-            {t("auth.login")}
+
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              mb: 2,
+            }}
+          >
+            <img
+              src={logo}
+              alt='Logo'
+              style={{
+                width: '150px',
+                height: 'auto',
+                objectFit: 'contain',
+              }}
+            />
+          </Box>
+
+          <Typography variant='h4' component='h1' gutterBottom align='center'>
+            {t('auth.login')}
           </Typography>
           <Typography
-            variant="body2"
-            color="text.secondary"
-            align="center"
-            sx={{ mb: 3 }}
+            variant='body2'
+            color='text.secondary'
+            align='center'
+            sx={{ mb: 2 }}
           >
-            {t("app.title")}
+            {t('app.title')}
           </Typography>
 
           <form
@@ -87,9 +118,9 @@ export function LoginForm() {
               form.handleSubmit();
             }}
           >
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <form.Field
-                name="identified"
+                name='identified'
                 validators={{
                   onChange: loginSchema.shape.identified,
                 }}
@@ -97,21 +128,21 @@ export function LoginForm() {
                 {(field) => (
                   <TextField
                     fullWidth
-                    label={t("auth.identifier")}
-                    type="text"
+                    label={t('auth.identifier')}
+                    type='text'
                     value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
                     onBlur={field.handleBlur}
                     error={field.state.meta.errors.length > 0}
                     helperText={field.state.meta.errors[0]?.message?.toString()}
                     disabled={loginMutation.isPending}
-                    autoComplete="username"
+                    autoComplete='username'
                   />
                 )}
               </form.Field>
 
               <form.Field
-                name="password"
+                name='password'
                 validators={{
                   onChange: loginSchema.shape.password,
                 }}
@@ -119,8 +150,8 @@ export function LoginForm() {
                 {(field) => (
                   <TextField
                     fullWidth
-                    label={t("auth.password")}
-                    type="password"
+                    label={t('auth.password')}
+                    type='password'
                     value={field.state.value}
                     onChange={(e) => field.handleChange(e.target.value)}
                     onBlur={field.handleBlur}
@@ -131,7 +162,7 @@ export function LoginForm() {
                 )}
               </form.Field>
 
-              <form.Field name="rememberMe">
+              <form.Field name='rememberMe'>
                 {(field) => (
                   <FormControlLabel
                     control={
@@ -141,26 +172,26 @@ export function LoginForm() {
                         disabled={loginMutation.isPending}
                       />
                     }
-                    label={t("auth.rememberMe")}
+                    label={t('auth.rememberMe')}
                   />
                 )}
               </form.Field>
 
               <Button
-                type="submit"
-                variant="contained"
-                size="large"
+                type='submit'
+                variant='contained'
+                size='large'
                 fullWidth
                 disabled={loginMutation.isPending}
                 startIcon={
                   loginMutation.isPending && <CircularProgress size={20} />
                 }
                 loading={loginMutation.isPending}
-                loadingPosition="start"
+                loadingPosition='start'
               >
                 {loginMutation.isPending
-                  ? t("auth.loggingIn")
-                  : t("auth.login")}
+                  ? t('auth.loggingIn')
+                  : t('auth.login')}
               </Button>
             </Box>
           </form>
