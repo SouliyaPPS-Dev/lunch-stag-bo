@@ -36,6 +36,7 @@
     "loginSuccess": "ເຂົ້າສູ່ລະບົບສຳເລັດ! ຍິນດີຕ້ອນຮັບກັບຄືນ.",
     "loginError": "ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ",
     "logoutSuccess": "ອອກຈາກລະບົບສຳເລັດ",
+    "logoutConfirmation": "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການອອກຈາກລະບົບ?",
     "loggingIn": "ກຳລັງເຂົ້າສູ່ລະບົບ...",
     "emailRequired": "ກະລຸນາປ້ອນອີເມວ",
     "emailInvalid": "ກະລຸນາປ້ອນອີເມວທີ່ຖືກຕ້ອງ",
@@ -51,6 +52,19 @@
     "users": "ຜູ້ໃຊ້",
     "settings": "ຕັ້ງຄ່າ"
   },
+  "dashboard": {
+    "title": "ໜ້າຫຼັກ",
+    "totalUsers": "ຜູ້ໃຊ້ທັງໝົດ",
+    "activeSubscriptions": "ການສະໝັກທີ່ໃຊ້ງານ",
+    "messagesSent": "ຂໍ້ຄວາມທີ່ສົ່ງ",
+    "growthRate": "ອັດຕາການເຕີບໂຕ",
+    "recentUsers": "ຜູ້ໃຊ້ຫຼ້າສຸດ",
+    "ageDistribution": "ການແຈກຢາຍອາຍຸ",
+    "years": "ປີ",
+    "user": "ຜູ້ໃຊ້",
+    "age": "ອາຍຸ",
+    "joinDate": "ວັນທີເຂົ້າຮ່ວມ"
+  },
   "users": {
     "title": "ຜູ້ໃຊ້",
     "list": "ລາຍການຜູ້ໃຊ້",
@@ -60,11 +74,22 @@
     "deleteConfirm": "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບຜູ້ໃຊ້ນີ້?",
     "name": "ຊື່",
     "email": "ອີເມວ",
+    "phone": "ເບີໂທ",
+    "dob": "ວັນເດືອນປີເກີດ",
+    "gender": "ເພດ",
     "role": "ບົດບາດ",
     "status": "ສະຖານະ",
     "createdAt": "ສ້າງເມື່ອ",
     "updatedAt": "ອັບເດດເມື່ອ",
-    "actions": "ການກະທຳ"
+    "actions": "ການກະທຳ",
+    "filters": "ຕົວກອງ",
+    "searchByPhone": "ຄົ້ນຫາດ້ວຍເບີໂທ",
+    "all": "ທັງໝົດ",
+    "male": "ຊາຍ",
+    "female": "ຍິງ",
+    "active": "ໃຊ້ງານ",
+    "inactive": "ບໍ່ໃຊ້ງານ",
+    "noUsersFound": "ບໍ່ພົບຜູ້ໃຊ້ທີ່ຕົງກັບຕົວກອງ"
   },
   "validation": {
     "required": "ຕ້ອງປ້ອນຂໍ້ມູນ",

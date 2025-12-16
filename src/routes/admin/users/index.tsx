@@ -1,6 +1,30 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Box, Typography, Paper } from '@mui/material';
+import {
+  Box,
+  Typography,
+  Paper,
+  TextField,
+  MenuItem,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Avatar,
+  Chip,
+  Stack,
+  IconButton,
+  InputAdornment,
+} from '@mui/material';
+import {
+  Search as SearchIcon,
+  Edit as EditIcon,
+  Delete as DeleteIcon,
+  FilterList as FilterIcon,
+} from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 
 export const Route = createFileRoute('/admin/users/')({
   component: UsersPage,
@@ -8,17 +32,249 @@ export const Route = createFileRoute('/admin/users/')({
 
 function UsersPage() {
   const { t } = useTranslation();
+  const [phoneFilter, setPhoneFilter] = useState('');
+  const [dobFilter, setDobFilter] = useState('');
+  const [genderFilter, setGenderFilter] = useState('all');
+
+  // Mock users data
+  const users = [
+    {
+      id: 1,
+      name: 'John Doe',
+      email: 'john@example.com',
+      phone: '+856 20 5555 1234',
+      dob: '1995-03-15',
+      gender: 'Male',
+      status: 'Active',
+      joinDate: '2024-01-15',
+    },
+    {
+      id: 2,
+      name: 'Jane Smith',
+      email: 'jane@example.com',
+      phone: '+856 20 5555 5678',
+      dob: '1992-07-22',
+      gender: 'Female',
+      status: 'Active',
+      joinDate: '2024-02-20',
+    },
+    {
+      id: 3,
+      name: 'Bob Johnson',
+      email: 'bob@example.com',
+      phone: '+856 20 5555 9012',
+      dob: '1988-11-30',
+      gender: 'Male',
+      status: 'Inactive',
+      joinDate: '2024-03-10',
+    },
+    {
+      id: 4,
+      name: 'Alice Brown',
+      email: 'alice@example.com',
+      phone: '+856 20 5555 3456',
+      dob: '1998-05-18',
+      gender: 'Female',
+      status: 'Active',
+      joinDate: '2024-04-05',
+    },
+    {
+      id: 5,
+      name: 'Charlie Wilson',
+      email: 'charlie@example.com',
+      phone: '+856 20 5555 7890',
+      dob: '1990-09-25',
+      gender: 'Male',
+      status: 'Active',
+      joinDate: '2024-05-12',
+    },
+  ];
+
+  // Filter users based on filters
+  const filteredUsers = users.filter((user) => {
+    const matchesPhone = phoneFilter
+      ? user.phone.toLowerCase().includes(phoneFilter.toLowerCase())
+      : true;
+    const matchesDob = dobFilter ? user.dob.includes(dobFilter) : true;
+    const matchesGender =
+      genderFilter === 'all' ? true : user.gender === genderFilter;
+    return matchesPhone && matchesDob && matchesGender;
+  });
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
+      <Typography variant='h4' gutterBottom sx={{ mb: 3 }}>
         {t('users.title')}
       </Typography>
-      
-      <Paper sx={{ p: 3, mt: 2 }}>
-        <Typography variant="body1" color="text.secondary">
-          {t('users.list')} - Coming soon in next phase
-        </Typography>
+
+      {/* Filters Section */}
+      <Paper sx={{ p: 3, mb: 3 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+          <FilterIcon sx={{ color: 'primary.main' }} />
+          <Typography variant='h6'>{t('users.filters')}</Typography>
+        </Box>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={2}
+          sx={{ width: '100%' }}
+        >
+          <TextField
+            label={t('users.phone')}
+            placeholder={t('users.searchByPhone')}
+            value={phoneFilter}
+            onChange={(e) => setPhoneFilter(e.target.value)}
+            size='small'
+            sx={{ flex: 1 }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position='start'>
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            }}
+          />
+          <TextField
+            label={t('users.dob')}
+            type='date'
+            value={dobFilter}
+            onChange={(e) => setDobFilter(e.target.value)}
+            size='small'
+            sx={{ flex: 1 }}
+            InputLabelProps={{
+              shrink: true,
+            }}
+          />
+          <TextField
+            label={t('users.gender')}
+            select
+            value={genderFilter}
+            onChange={(e) => setGenderFilter(e.target.value)}
+            size='small'
+            sx={{ flex: 1, minWidth: 150 }}
+          >
+            <MenuItem value='all'>{t('users.all')}</MenuItem>
+            <MenuItem value='Male'>{t('users.male')}</MenuItem>
+            <MenuItem value='Female'>{t('users.female')}</MenuItem>
+          </TextField>
+        </Stack>
+      </Paper>
+
+      {/* Users Table */}
+      <Paper sx={{ width: '100%', overflow: 'hidden' }}>
+        <TableContainer sx={{ maxHeight: 600 }}>
+          <Table stickyHeader>
+            <TableHead>
+              <TableRow>
+                <TableCell>{t('dashboard.user')}</TableCell>
+                <TableCell>{t('users.email')}</TableCell>
+                <TableCell>{t('users.phone')}</TableCell>
+                <TableCell>{t('users.dob')}</TableCell>
+                <TableCell>{t('users.gender')}</TableCell>
+                <TableCell>{t('users.status')}</TableCell>
+                <TableCell>{t('dashboard.joinDate')}</TableCell>
+                <TableCell align='center'>{t('users.actions')}</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {filteredUsers.length > 0 ? (
+                filteredUsers.map((user) => (
+                  <TableRow key={user.id} hover>
+                    <TableCell>
+                      <Box
+                        sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
+                      >
+                        <Avatar
+                          sx={{ width: 36, height: 36, bgcolor: '#7CB342' }}
+                        >
+                          {user.name.charAt(0)}
+                        </Avatar>
+                        <Typography variant='body2' fontWeight='medium'>
+                          {user.name}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant='body2' color='text.secondary'>
+                        {user.email}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant='body2'>{user.phone}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant='body2'>{user.dob}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={t(
+                          user.gender === 'Male' ? 'users.male' : 'users.female'
+                        )}
+                        size='small'
+                        sx={{
+                          bgcolor:
+                            user.gender === 'Male' ? '#1976D220' : '#7CB34220',
+                          color: user.gender === 'Male' ? '#1976D2' : '#7CB342',
+                          fontWeight: 500,
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={t(
+                          user.status === 'Active'
+                            ? 'users.active'
+                            : 'users.inactive'
+                        )}
+                        size='small'
+                        color={user.status === 'Active' ? 'success' : 'default'}
+                        sx={{ fontWeight: 500 }}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant='body2' color='text.secondary'>
+                        {user.joinDate}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align='center'>
+                      <Stack
+                        direction='row'
+                        spacing={1}
+                        justifyContent='center'
+                      >
+                        <IconButton
+                          size='small'
+                          sx={{ color: '#7CB342' }}
+                          title={t('users.edit')}
+                        >
+                          <EditIcon fontSize='small' />
+                        </IconButton>
+                        <IconButton
+                          size='small'
+                          sx={{ color: 'error.main' }}
+                          title={t('users.delete')}
+                        >
+                          <DeleteIcon fontSize='small' />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={8} align='center'>
+                    <Typography
+                      variant='body2'
+                      color='text.secondary'
+                      sx={{ py: 3 }}
+                    >
+                      {t('users.noUsersFound')}
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
       </Paper>
     </Box>
   );

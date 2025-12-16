@@ -36,6 +36,7 @@
     "loginSuccess": "Login successful! Welcome back.",
     "loginError": "Login failed",
     "logoutSuccess": "Logout successful",
+    "logoutConfirmation": "Are you sure you want to logout?",
     "loggingIn": "Logging in...",
     "emailRequired": "Email is required",
     "emailInvalid": "Please enter a valid email",
@@ -51,6 +52,19 @@
     "users": "Users",
     "settings": "Settings"
   },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalUsers": "Total Users",
+    "activeSubscriptions": "Active Subscriptions",
+    "messagesSent": "Messages Sent",
+    "growthRate": "Growth Rate",
+    "recentUsers": "Recent Users",
+    "ageDistribution": "Age Distribution",
+    "years": "years",
+    "user": "User",
+    "age": "Age",
+    "joinDate": "Join Date"
+  },
   "users": {
     "title": "Users",
     "list": "User List",
@@ -60,11 +74,22 @@
     "deleteConfirm": "Are you sure you want to delete this user?",
     "name": "Name",
     "email": "Email",
+    "phone": "Phone",
+    "dob": "Date of Birth",
+    "gender": "Gender",
     "role": "Role",
     "status": "Status",
     "createdAt": "Created At",
     "updatedAt": "Updated At",
-    "actions": "Actions"
+    "actions": "Actions",
+    "filters": "Filters",
+    "searchByPhone": "Search by phone",
+    "all": "All",
+    "male": "Male",
+    "female": "Female",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noUsersFound": "No users found matching the filters"
   },
   "validation": {
     "required": "This field is required",

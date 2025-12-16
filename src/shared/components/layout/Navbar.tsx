@@ -1,6 +1,19 @@
 import { Logout as LogoutIcon, Menu as MenuIcon } from '@mui/icons-material';
-import { AppBar, Box, IconButton, Toolbar, Typography } from '@mui/material';
+import {
+  AppBar,
+  Box,
+  IconButton,
+  Toolbar,
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button,
+} from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -16,6 +29,20 @@ export function Navbar({
   sidebarOpen = false,
 }: NavbarProps) {
   const { t } = useTranslation();
+  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
+
+  const handleLogoutClick = () => {
+    setLogoutDialogOpen(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    setLogoutDialogOpen(false);
+    onLogout();
+  };
+
+  const handleLogoutCancel = () => {
+    setLogoutDialogOpen(false);
+  };
 
   return (
     <AppBar
@@ -38,11 +65,43 @@ export function Navbar({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <LanguageSwitcher />
           <ThemeToggle />
-          <IconButton color='inherit' onClick={onLogout} title={t('logout')}>
+          <IconButton
+            color='inherit'
+            onClick={handleLogoutClick}
+            title={t('auth.logout')}
+          >
             <LogoutIcon />
           </IconButton>
         </Box>
       </Toolbar>
+
+      {/* Logout Confirmation Dialog */}
+      <Dialog
+        open={logoutDialogOpen}
+        onClose={handleLogoutCancel}
+        aria-labelledby='logout-dialog-title'
+        aria-describedby='logout-dialog-description'
+      >
+        <DialogTitle id='logout-dialog-title'>{t('auth.logout')}</DialogTitle>
+        <DialogContent>
+          <DialogContentText id='logout-dialog-description'>
+            {t('auth.logoutConfirmation')}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleLogoutCancel} color='inherit'>
+            {t('common.cancel')}
+          </Button>
+          <Button
+            onClick={handleLogoutConfirm}
+            color='error'
+            variant='contained'
+            autoFocus
+          >
+            {t('auth.logout')}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </AppBar>
   );
 }

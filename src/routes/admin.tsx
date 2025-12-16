@@ -1,5 +1,5 @@
-import { Box, Toolbar, useTheme, useMediaQuery } from '@mui/material';
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { Box, Toolbar, useMediaQuery, useTheme } from '@mui/material';
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useLogout } from '../features/auth';
 import {
@@ -10,18 +10,18 @@ import {
 } from '../shared/components';
 
 export const Route = createFileRoute('/admin')({
-  beforeLoad: ({ context, location }) => {
-    // Check if user is authenticated using router context
-    if (!context.auth.isAuthenticated) {
-      // Redirect to login with return URL
-      throw redirect({
-        to: '/login',
-        search: {
-          redirect: location.href,
-        },
-      });
-    }
-  },
+  // beforeLoad: ({ context, location }) => {
+  //   // Check if user is authenticated using router context
+  //   if (!context.auth.isAuthenticated) {
+  //     // Redirect to login with return URL
+  //     throw redirect({
+  //       to: '/login',
+  //       search: {
+  //         redirect: location.href,
+  //       },
+  //     });
+  //   }
+  // },
   component: AdminLayout,
 });
 
