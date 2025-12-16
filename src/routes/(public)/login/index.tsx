@@ -9,7 +9,7 @@ export const Route = createFileRoute('/(public)/login/')({
 function LoginPage() {
   const isAuthenticated = authService.isAuthenticated();
 
-  if (!isAuthenticated) {
+  if (isAuthenticated) {
     return <Navigate to='/admin/dashboard' />;
   }
 

@@ -5,13 +5,13 @@ const darkModeTheme: ThemeOptions = {
   palette: {
     mode: 'dark' as const,
     primary: {
-      main: '#1CE9B6',
-      light: '#42a5f5',
-      dark: '#1976D2',
-      contrastText: '#000000',
+      main: '#7CB342',
+      light: '#AED581',
+      dark: '#2E7D32',
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: '#ffffff',
+      main: '#00695C',
       contrastText: '#fff',
     },
     error: {
@@ -33,19 +33,19 @@ const darkModeTheme: ThemeOptions = {
       contrastText: '#ffffff',
     },
     success: {
-      main: '#2e7d32',
-      light: '#60ad5e',
-      dark: '#005005',
+      main: '#7CB342',
+      light: '#AED581',
+      dark: '#2E7D32',
       contrastText: '#ffffff',
     },
     background: {
-      default: '#0E1828',
-      paper: '#081D3A',
+      default: '#1a1a1a',
+      paper: '#2a2a2a',
     },
     text: {
-      primary: '#1CE9B6',
-      secondary: '#FFFFFF',
-      disabled: '#B3B3B3',
+      primary: '#ffffff',
+      secondary: '#AED581',
+      disabled: '#757575',
     },
     common: {
       black: '#000000',
@@ -108,7 +108,7 @@ const darkModeTheme: ThemeOptions = {
     },
   },
   shape: {
-    borderRadius: 0,
+    borderRadius: 8,
   },
   components: {
     MuiTypography: {
@@ -117,7 +117,7 @@ const darkModeTheme: ThemeOptions = {
           fontFamily: 'Noto Sans Lao',
           color: '#FFFFFF',
           '&.MuiTypography-inherit': {
-            color: '#B3B3B3',
+            color: '#AED581',
           },
         },
       },
@@ -140,7 +140,7 @@ const darkModeTheme: ThemeOptions = {
         root: {
           fontFamily: 'Noto Sans Lao',
           color: 'white',
-          'a': { color: '#1CE9B6' },
+          a: { color: '#7CB342' },
         },
       },
     },
@@ -152,29 +152,28 @@ const darkModeTheme: ThemeOptions = {
         },
         containedPrimary: {
           '&.MuiButton-contained': {
-            backgroundColor: '#1CE9B6',
-            color: '#000',
+            backgroundColor: '#7CB342',
+            color: '#fff',
           },
           '&.MuiButton-contained:hover': {
-            backgroundColor: 'transparent',
-            color: '#1CE9B6',
-            outline: '1px solid #1CE9B6',
+            backgroundColor: '#2E7D32',
+            color: '#fff',
           },
           '&.MuiButton-contained.Mui-disabled': {
-            backgroundColor: '#B3B3B3',
-            color: '#494848',
+            backgroundColor: '#757575',
+            color: '#424242',
           },
         },
         outlinedSecondary: {
           '&.MuiButton-outlined': {
             backgroundColor: 'transparent',
-            color: '#1CE9B6',
-            outline: '1px solid #1CE9B6',
+            color: '#7CB342',
+            outline: '1px solid #7CB342',
             border: 'none',
           },
           '&.MuiButton-outlined:hover': {
-            backgroundColor: '#1CE9B6',
-            color: '#000',
+            backgroundColor: '#7CB342',
+            color: '#fff',
           },
         },
         containedError: {
@@ -206,9 +205,10 @@ const darkModeTheme: ThemeOptions = {
       styleOverrides: {
         root: {
           color: '#FFF',
-          '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button': {
-            display: 'none',
-          },
+          '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button':
+            {
+              display: 'none',
+            },
           '& input[type=number]': {
             MozAppearance: 'textfield',
           },
@@ -219,7 +219,7 @@ const darkModeTheme: ThemeOptions = {
       styleOverrides: {
         root: {
           '& .MuiButtonBase-root': {
-            color: '#1CE9B6',
+            color: '#7CB342',
           },
         },
       },
@@ -228,7 +228,7 @@ const darkModeTheme: ThemeOptions = {
       styleOverrides: {
         root: {
           '& .navbar-category-select>.MuiSvgIcon-root': {
-            color: '#1CE9B6',
+            color: '#7CB342',
             left: 20,
           },
         },
@@ -273,7 +273,7 @@ const darkModeTheme: ThemeOptions = {
     MuiCard: {
       styleOverrides: {
         root: {
-          backgroundColor: '#0E1828',
+          backgroundColor: '#2a2a2a',
           backgroundImage: 'none',
         },
       },
@@ -282,8 +282,8 @@ const darkModeTheme: ThemeOptions = {
       styleOverrides: {
         root: {
           opacity: 1,
-          backgroundColor: '#081D3A',
-          borderRadius: 0,
+          backgroundColor: '#2a2a2a',
+          borderRadius: 8,
           backgroundImage: 'none',
           color: '#fff',
         },
@@ -292,7 +292,7 @@ const darkModeTheme: ThemeOptions = {
     MuiToolbar: {
       styleOverrides: {
         root: {
-          backgroundColor: '#0E1828',
+          backgroundColor: '#1a1a1a',
           borderRadius: 0,
         },
       },
@@ -304,13 +304,13 @@ const lightModeTheme: ThemeOptions = {
   palette: {
     mode: 'light' as const,
     primary: {
-      main: '#1CE9B6',
-      light: '#42a5f5',
-      dark: '#1976D2',
-      contrastText: '#000000',
+      main: '#7CB342',
+      light: '#AED581',
+      dark: '#2E7D32',
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: '#1976D2',
+      main: '#00695C',
       contrastText: '#fff',
     },
     error: {
@@ -332,9 +332,9 @@ const lightModeTheme: ThemeOptions = {
       contrastText: '#ffffff',
     },
     success: {
-      main: '#2e7d32',
-      light: '#60ad5e',
-      dark: '#005005',
+      main: '#7CB342',
+      light: '#AED581',
+      dark: '#2E7D32',
       contrastText: '#ffffff',
     },
     background: {
@@ -403,7 +403,7 @@ const lightModeTheme: ThemeOptions = {
     },
   },
   shape: {
-    borderRadius: 0,
+    borderRadius: 8,
   },
   components: {
     MuiButton: {
@@ -414,13 +414,12 @@ const lightModeTheme: ThemeOptions = {
         },
         containedPrimary: {
           '&.MuiButton-contained': {
-            backgroundColor: '#1CE9B6',
-            color: '#000',
+            backgroundColor: '#7CB342',
+            color: '#fff',
           },
           '&.MuiButton-contained:hover': {
-            backgroundColor: 'transparent',
-            color: '#1CE9B6',
-            outline: '1px solid #1CE9B6',
+            backgroundColor: '#2E7D32',
+            color: '#fff',
           },
         },
       },
@@ -429,6 +428,7 @@ const lightModeTheme: ThemeOptions = {
       styleOverrides: {
         root: {
           backgroundImage: 'none',
+          borderRadius: 8,
         },
       },
     },

@@ -1,5 +1,5 @@
-import { Box, Toolbar } from '@mui/material';
-import { createFileRoute, Outlet } from '@tanstack/react-router';
+import { Box, Toolbar, useTheme, useMediaQuery } from '@mui/material';
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useLogout } from '../features/auth';
 import {
@@ -10,31 +10,37 @@ import {
 } from '../shared/components';
 
 export const Route = createFileRoute('/admin')({
-  // beforeLoad: ({ context, location }) => {
-  //   // Check if user is authenticated using router context
-  //   if (!context.auth.isAuthenticated) {
-  //     // Redirect to login with return URL
-  //     throw redirect({
-  //       to: '/login',
-  //       search: {
-  //         redirect: location.href,
-  //       },
-  //     });
-  //   }
-  // },
+  beforeLoad: ({ context, location }) => {
+    // Check if user is authenticated using router context
+    if (!context.auth.isAuthenticated) {
+      // Redirect to login with return URL
+      throw redirect({
+        to: '/login',
+        search: {
+          redirect: location.href,
+        },
+      });
+    }
+  },
   component: AdminLayout,
 });
 
 function AdminLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const logoutMutation = useLogout();
 
+  // Initialize sidebar state based on screen size
+  const [sidebarOpen, setSidebarOpen] = useState(() => !isMobile);
+
   const handleMenuClick = () => {
-    setSidebarOpen(true);
+    setSidebarOpen(!sidebarOpen);
   };
 
   const handleSidebarClose = () => {
-    setSidebarOpen(false);
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
   };
 
   const handleLogout = () => {
@@ -43,7 +49,11 @@ function AdminLayout() {
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh' }}>
-      <Navbar onMenuClick={handleMenuClick} onLogout={handleLogout} />
+      <Navbar
+        onMenuClick={handleMenuClick}
+        onLogout={handleLogout}
+        sidebarOpen={sidebarOpen}
+      />
       <Sidebar open={sidebarOpen} onClose={handleSidebarClose}>
         <SidebarMenu items={navigationItems} onItemClick={handleSidebarClose} />
       </Sidebar>
@@ -51,9 +61,17 @@ function AdminLayout() {
         component='main'
         sx={{
           flexGrow: 1,
-          p: 3,
+          p: 0,
+          mt: 2,
           width: '100%',
+          marginLeft: {
+            md: sidebarOpen ? '-40px' : '-250px',
+          },
           bgcolor: 'background.default',
+          transition: theme.transitions.create(['margin'], {
+            easing: theme.transitions.easing.sharp,
+            duration: theme.transitions.duration.enteringScreen,
+          }),
         }}
       >
         <Toolbar />
