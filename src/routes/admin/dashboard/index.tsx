@@ -210,7 +210,6 @@ function DashboardPage() {
                 <TableHead>
                   <TableRow>
                     <TableCell>{t('dashboard.user')}</TableCell>
-                    <TableCell>{t('users.email')}</TableCell>
                     <TableCell>{t('dashboard.age')}</TableCell>
                     <TableCell>{t('users.status')}</TableCell>
                     <TableCell>{t('dashboard.joinDate')}</TableCell>
@@ -230,11 +229,6 @@ function DashboardPage() {
                           </Avatar>
                           <Typography variant='body2'>{user.name}</Typography>
                         </Box>
-                      </TableCell>
-                      <TableCell>
-                        <Typography variant='body2' color='text.secondary'>
-                          {user.email}
-                        </Typography>
                       </TableCell>
                       <TableCell>
                         <Typography variant='body2'>{user.age}</Typography>

@@ -16,12 +16,15 @@ import {
   Stack,
   IconButton,
   InputAdornment,
+  Button,
 } from '@mui/material';
 import {
   Search as SearchIcon,
   Edit as EditIcon,
   Delete as DeleteIcon,
   FilterList as FilterIcon,
+  Clear as ClearIcon,
+  Refresh as RefreshIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
@@ -35,6 +38,12 @@ function UsersPage() {
   const [phoneFilter, setPhoneFilter] = useState('');
   const [dobFilter, setDobFilter] = useState('');
   const [genderFilter, setGenderFilter] = useState('all');
+
+  const handleResetFilters = () => {
+    setPhoneFilter('');
+    setDobFilter('');
+    setGenderFilter('all');
+  };
 
   // Mock users data
   const users = [
@@ -109,9 +118,26 @@ function UsersPage() {
 
       {/* Filters Section */}
       <Paper sx={{ p: 3, mb: 3 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <FilterIcon sx={{ color: 'primary.main' }} />
-          <Typography variant='h6'>{t('users.filters')}</Typography>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            mb: 2,
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <FilterIcon sx={{ color: 'primary.main' }} />
+            <Typography variant='h6'>{t('users.filters')}</Typography>
+          </Box>
+          <Button
+            variant='outlined'
+            startIcon={<RefreshIcon />}
+            onClick={handleResetFilters}
+            size='small'
+          >
+            {t('common.reset')}
+          </Button>
         </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -131,6 +157,17 @@ function UsersPage() {
                   <SearchIcon />
                 </InputAdornment>
               ),
+              endAdornment: phoneFilter && (
+                <InputAdornment position='end'>
+                  <IconButton
+                    size='small'
+                    onClick={() => setPhoneFilter('')}
+                    edge='end'
+                  >
+                    <ClearIcon fontSize='small' />
+                  </IconButton>
+                </InputAdornment>
+              ),
             }}
           />
           <TextField
@@ -142,6 +179,19 @@ function UsersPage() {
             sx={{ flex: 1 }}
             InputLabelProps={{
               shrink: true,
+            }}
+            InputProps={{
+              endAdornment: dobFilter && (
+                <InputAdornment position='end'>
+                  <IconButton
+                    size='small'
+                    onClick={() => setDobFilter('')}
+                    edge='end'
+                  >
+                    <ClearIcon fontSize='small' />
+                  </IconButton>
+                </InputAdornment>
+              ),
             }}
           />
           <TextField
@@ -166,7 +216,6 @@ function UsersPage() {
             <TableHead>
               <TableRow>
                 <TableCell>{t('dashboard.user')}</TableCell>
-                <TableCell>{t('users.email')}</TableCell>
                 <TableCell>{t('users.phone')}</TableCell>
                 <TableCell>{t('users.dob')}</TableCell>
                 <TableCell>{t('users.gender')}</TableCell>
@@ -192,11 +241,6 @@ function UsersPage() {
                           {user.name}
                         </Typography>
                       </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant='body2' color='text.secondary'>
-                        {user.email}
-                      </Typography>
                     </TableCell>
                     <TableCell>
                       <Typography variant='body2'>{user.phone}</Typography>
@@ -261,7 +305,7 @@ function UsersPage() {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={8} align='center'>
+                  <TableCell colSpan={7} align='center'>
                     <Typography
                       variant='body2'
                       color='text.secondary'

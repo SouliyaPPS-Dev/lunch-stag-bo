@@ -1,14 +1,14 @@
 import { Dashboard as DashboardIcon, People as PeopleIcon } from '@mui/icons-material';
 import type { MenuItem } from './SidebarMenu';
 
-export const navigationItems: MenuItem[] = [
+export const getNavigationItems = (t: (key: string) => string): MenuItem[] => [
   {
-    label: 'Dashboard',
+    label: t('navigation.dashboard'),
     path: '/admin/dashboard',
     icon: <DashboardIcon />,
   },
   {
-    label: 'Users',
+    label: t('navigation.users'),
     path: '/admin/users',
     icon: <PeopleIcon />,
   },

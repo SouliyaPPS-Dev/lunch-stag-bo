@@ -1,10 +1,11 @@
 import { Box, Toolbar, useMediaQuery, useTheme } from '@mui/material';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLogout } from '../features/auth';
 import {
   Navbar,
-  navigationItems,
+  getNavigationItems,
   Sidebar,
   SidebarMenu,
 } from '../shared/components';
@@ -26,12 +27,16 @@ export const Route = createFileRoute('/admin')({
 });
 
 function AdminLayout() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const logoutMutation = useLogout();
 
   // Initialize sidebar state based on screen size
   const [sidebarOpen, setSidebarOpen] = useState(() => !isMobile);
+
+  // Get navigation items with translations
+  const navigationItems = getNavigationItems(t);
 
   const handleMenuClick = () => {
     setSidebarOpen(!sidebarOpen);
